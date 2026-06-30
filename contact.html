@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ResearchHub</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ============================================
+         NAVIGATION BAR
+         ============================================ -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <i class="bi bi-book-half" style="color: #0F4C81; font-size: 1.8rem; margin-right: 0.5rem;"></i>
+                <span style="color: #0F4C81;">Research</span>
+                <span style="color: #1B9AAA;">Hub</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="login.html" class="btn btn-outline-primary me-2">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                    <a href="register.html" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i> Register
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ============================================
+         PAGE HEADER
+         ============================================ -->
+    <section style="background: linear-gradient(135deg, #0F4C81 0%, #1B9AAA 100%); color: white; padding: 80px 0;">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">Get in Touch</h1>
+                    <p class="lead">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================
+         CONTACT CONTENT
+         ============================================ -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row g-4 mb-5">
+                <!-- Contact Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body p-4">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px; background: rgba(15, 76, 129, 0.1); color: #0F4C81; font-size: 2rem;">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">Email</h5>
+                            <p class="text-muted mb-0">
+                                <a href="mailto:support@researchhub.com" class="text-decoration-none" style="color: #1B9AAA;">support@researchhub.com</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body p-4">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px; background: rgba(27, 154, 170, 0.1); color: #1B9AAA; font-size: 2rem;">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">Phone</h5>
+                            <p class="text-muted mb-0">+234 (0) XXX XXX XXXX</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body p-4">
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px; background: rgba(255, 200, 87, 0.1); color: #FFC857; font-size: 2rem;">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <h5 class="fw-bold mb-2">Address</h5>
+                            <p class="text-muted mb-0">Lagos, Nigeria</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-5">
+                            <h3 class="fw-bold mb-4" style="color: #0F4C81;">Send us a Message</h3>
+                            
+                            <div id="contactAlert" class="alert d-none" role="alert"></div>
+                            
+                            <form id="contactForm">
+                                <div class="mb-4">
+                                    <label for="contactName" class="form-label fw-500">Full Name</label>
+                                    <input type="text" class="form-control bg-light" id="contactName" placeholder="Your name" required>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label for="contactEmail" class="form-label fw-500">Email Address</label>
+                                    <input type="email" class="form-control bg-light" id="contactEmail" placeholder="your@email.com" required>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label for="contactSubject" class="form-label fw-500">Subject</label>
+                                    <select class="form-select bg-light" id="contactSubject" required>
+                                        <option value="">Select Subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="bug">Report a Bug</option>
+                                        <option value="feature">Feature Request</option>
+                                        <option value="technical">Technical Support</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label for="contactMessage" class="form-label fw-500">Message</label>
+                                    <textarea class="form-control bg-light" id="contactMessage" rows="6" placeholder="Your message here..." required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    <i class="bi bi-send"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Sidebar -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm sticky-lg-top" style="top: 100px;">
+                        <div class="card-header bg-light border-bottom p-4">
+                            <h5 class="fw-bold mb-0" style="color: #0F4C81;">
+                                <i class="bi bi-question-circle"></i> FAQs
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="accordion accordion-flush" id="faqAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                            How do I upload a project?
+                                        </button>
+                                    </h2>
+                                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            <small>Register an account, log in, and navigate to the Upload section. Follow the step-by-step form to submit your project.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                            How long does approval take?
+                                        </button>
+                                    </h2>
+                                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            <small>Projects are typically reviewed within 24-48 hours. You'll receive an email notification once your project is approved.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                            Can I edit my project after upload?
+                                        </button>
+                                    </h2>
+                                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            <small>Yes, you can edit project details before approval. After approval, contact our support team for modifications.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                            Is my data secure?
+                                        </button>
+                                    </h2>
+                                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            <small>Yes, we use industry-standard security practices to protect your data. Your information is never shared with third parties.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================
+         CTA SECTION
+         ============================================ -->
+    <section style="background: linear-gradient(135deg, #0F4C81 0%, #1B9AAA 100%);" class="py-5">
+        <div class="container py-5 text-center text-white">
+            <h2 class="display-5 fw-bold mb-4">Still Have Questions?</h2>
+            <p class="lead mb-5">Check out our documentation or reach out to our support team</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="#" class="btn btn-light btn-lg">
+                    <i class="bi bi-file-text"></i> Documentation
+                </a>
+                <a href="#" class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-chat-dots"></i> Live Chat
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">ResearchHub</h5>
+                    <p class="text-muted small">A professional platform for DLC graduating students to showcase academic research.</p>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="index.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none">About</a></li>
+                        <li><a href="contact.html" class="text-muted text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Account</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="login.html" class="text-muted text-decoration-none">Login</a></li>
+                        <li><a href="register.html" class="text-muted text-decoration-none">Register</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <h5 class="fw-bold mb-3">Follow Us</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted text-decoration-none"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-muted text-decoration-none"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-muted text-decoration-none"><i class="bi bi-instagram fs-5"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="border-secondary">
+            
+            <div class="text-center">
+                <p class="text-muted small mb-0">&copy; 2024 ResearchHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+        /**
+         * Handle contact form submission
+         */
+        const contactForm = document.getElementById('contactForm');
+        const contactAlert = document.getElementById('contactAlert');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('contactName').value;
+                const email = document.getElementById('contactEmail').value;
+                const subject = document.getElementById('contactSubject').value;
+                const message = document.getElementById('contactMessage').value;
+                
+                // Store contact message (in production, this would send to a backend)
+                const contactMessage = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    subject,
+                    message,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Save to storage
+                const messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                messages.push(contactMessage);
+                localStorage.setItem('contactMessages', JSON.stringify(messages));
+                
+                // Show success message
+                contactAlert.classList.remove('d-none');
+                contactAlert.classList.add('alert-success');
+                contactAlert.innerHTML = '<i class="bi bi-check-circle"></i> <strong>Thank you!</strong> Your message has been sent. We\'ll get back to you soon.';
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Hide alert after 5 seconds
+                setTimeout(() => {
+                    contactAlert.classList.add('d-none');
+                }, 5000);
+            });
+        }
+    </script>
+</body>
+</html>

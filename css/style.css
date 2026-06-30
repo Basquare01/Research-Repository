@@ -1,0 +1,734 @@
+/* =====================================================
+   RESEARCHHUB - MAIN STYLESHEET
+   Professional UI/UX Styling for Research Repository
+   ===================================================== */
+
+/* =====================================================
+   1. ROOT VARIABLES & GLOBAL STYLES
+   ===================================================== */
+
+:root {
+    /* Color Palette */
+    --primary-color: #0F4C81;
+    --secondary-color: #1B9AAA;
+    --accent-color: #FFC857;
+    --bg-color: #F8F9FA;
+    --card-color: #FFFFFF;
+    --text-dark: #2C3E50;
+    --text-muted: #95A5A6;
+    --border-light: #ECF0F1;
+    --success-color: #27AE60;
+    --warning-color: #F39C12;
+    --danger-color: #E74C3C;
+    --info-color: #3498DB;
+    
+    /* Transitions & Animations */
+    --transition: all 0.3s ease;
+    --transition-fast: all 0.15s ease;
+    --transition-slow: all 0.5s ease;
+    
+    /* Box Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15), 0 3px 6px rgba(0, 0, 0, 0.10);
+    --shadow-xl: 0 15px 35px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Global Font Styles */
+* {
+    font-family: 'Poppins', sans-serif;
+    transition: var(--transition);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =====================================================
+   2. TYPOGRAPHY
+   ===================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.lead {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* =====================================================
+   3. BUTTONS
+   ===================================================== */
+
+.btn {
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.65rem 1.5rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-transform: none;
+    letter-spacing: 0.3px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border: none;
+    box-shadow: 0 4px 15px rgba(15, 76, 129, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 76, 129, 0.4);
+    background: linear-gradient(135deg, #0a3560 0%, #156b7f 100%);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-primary:active,
+.btn-primary.active {
+    transform: translateY(0);
+}
+
+.btn-lg {
+    padding: 0.85rem 2rem;
+    font-size: 1.05rem;
+    border-radius: 10px;
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.btn-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Rounded Pill Buttons */
+.rounded-pill {
+    border-radius: 50px;
+}
+
+/* =====================================================
+   4. CARDS
+   ===================================================== */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: var(--transition);
+    background: var(--card-color);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-body {
+    padding: 1.75rem;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--border-light);
+    background-color: transparent;
+    padding: 1.5rem;
+}
+
+/* Feature Cards */
+.feature-card {
+    transition: var(--transition);
+    background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(248,249,250,0.5) 100%);
+}
+
+.feature-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+/* Stat Cards */
+.stat-card {
+    border-left: 4px solid var(--primary-color);
+    background: linear-gradient(135deg, rgba(15,76,129,0.02) 0%, transparent 100%);
+}
+
+/* =====================================================
+   5. FORMS
+   ===================================================== */
+
+.form-control,
+.form-select {
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(27, 154, 170, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.input-group-text {
+    border: 1px solid var(--border-light);
+    background-color: transparent;
+}
+
+/* Input Groups */
+.input-group .form-control,
+.input-group .form-select {
+    border: 1px solid var(--border-light);
+}
+
+.input-group .form-control:focus {
+    border-color: var(--secondary-color);
+}
+
+/* =====================================================
+   6. NAVIGATION & NAVBAR
+   ===================================================== */
+
+.navbar {
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nav-link {
+    font-weight: 600;
+    color: var(--text-dark) !important;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* =====================================================
+   7. HERO SECTION
+   ===================================================== */
+
+.hero-section {
+    background: linear-gradient(135deg, rgba(15,76,129,0.95) 0%, rgba(27,154,170,0.95) 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(20px) translateX(20px); }
+}
+
+/* =====================================================
+   8. UPLOAD AREAS
+   ===================================================== */
+
+.upload-area {
+    border-color: var(--primary-color) !important;
+    transition: var(--transition);
+    position: relative;
+}
+
+.upload-area:hover {
+    background-color: rgba(15, 76, 129, 0.05) !important;
+    border-color: var(--secondary-color) !important;
+    cursor: pointer;
+}
+
+.upload-area.drag-over {
+    background-color: rgba(27, 154, 170, 0.15) !important;
+    border-color: var(--secondary-color) !important;
+}
+
+/* =====================================================
+   9. TABS
+   ===================================================== */
+
+.nav-tabs {
+    border-bottom: 2px solid var(--border-light);
+    gap: 1rem;
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-tabs .nav-link:hover,
+.nav-tabs .nav-link.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background-color: transparent;
+}
+
+/* =====================================================
+   10. ALERTS & NOTIFICATIONS
+   ===================================================== */
+
+.alert {
+    border-radius: 10px;
+    border: none;
+    padding: 1.25rem 1.5rem;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    background-color: rgba(39, 174, 96, 0.1);
+    border-left: 4px solid var(--success-color);
+    color: var(--success-color);
+}
+
+.alert-warning {
+    background-color: rgba(243, 156, 18, 0.1);
+    border-left: 4px solid var(--warning-color);
+    color: var(--warning-color);
+}
+
+.alert-danger {
+    background-color: rgba(231, 76, 60, 0.1);
+    border-left: 4px solid var(--danger-color);
+    color: var(--danger-color);
+}
+
+.alert-info {
+    background-color: rgba(52, 152, 219, 0.1);
+    border-left: 4px solid var(--info-color);
+    color: var(--info-color);
+}
+
+/* Toast Notifications */
+.toast {
+    border-radius: 10px;
+    border: none;
+    box-shadow: var(--shadow-lg);
+}
+
+/* =====================================================
+   11. TABLES
+   ===================================================== */
+
+.table {
+    border-collapse: collapse;
+    font-weight: 500;
+}
+
+.table thead th {
+    border: none;
+    background-color: transparent;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    padding: 1rem;
+}
+
+.table tbody td {
+    border: 1px solid var(--border-light);
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(15, 76, 129, 0.02);
+}
+
+/* =====================================================
+   12. BADGES
+   ===================================================== */
+
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* =====================================================
+   13. MODALS
+   ===================================================== */
+
+.modal-content {
+    border: none;
+    border-radius: 15px;
+    box-shadow: var(--shadow-xl);
+}
+
+.modal-header {
+    border: none;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(15,76,129,0.05) 0%, transparent 100%);
+}
+
+.modal-footer {
+    border: none;
+    padding: 1.5rem;
+    background: var(--bg-color);
+}
+
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* =====================================================
+   14. PROGRESS BAR
+   ===================================================== */
+
+.progress {
+    border-radius: 10px;
+    background-color: var(--border-light);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   15. DROPDOWN MENU
+   ===================================================== */
+
+.dropdown-menu {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    animation: slideDown 0.2s ease;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1.25rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.dropdown-item:hover {
+    background-color: rgba(15, 76, 129, 0.08);
+    color: var(--primary-color);
+}
+
+.dropdown-divider {
+    margin: 0.5rem 0;
+    background-color: var(--border-light);
+}
+
+/* =====================================================
+   16. LOADING SPINNER
+   ===================================================== */
+
+.spinner-border {
+    animation: spinner-animation 1.5s linear infinite;
+}
+
+@keyframes spinner-animation {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   17. SCROLLBAR STYLING
+   ===================================================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* =====================================================
+   18. UTILITY CLASSES
+   ===================================================== */
+
+.fw-500 {
+    font-weight: 500;
+}
+
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Glassmorphism */
+.glassmorphism {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* =====================================================
+   19. DARK MODE
+   ===================================================== */
+
+body.dark-mode {
+    --bg-color: #1a1a1a;
+    --card-color: #2d2d2d;
+    --text-dark: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --border-light: #3d3d3d;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: #3d3d3d;
+    color: var(--text-dark);
+    border-color: var(--border-light);
+}
+
+body.dark-mode .navbar {
+    background-color: #2d2d2d !important;
+}
+
+body.dark-mode .card {
+    background-color: #2d2d2d;
+}
+
+/* =====================================================
+   20. ANIMATIONS & TRANSITIONS
+   ===================================================== */
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover Effects */
+.hover-lift {
+    transition: var(--transition);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+}
+
+/* =====================================================
+   21. FOOTER STYLES
+   ===================================================== */
+
+footer {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+footer a {
+    color: #a0a0a0;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+footer a:hover {
+    color: var(--secondary-color);
+}
+
+/* =====================================================
+   22. PROJECT CARDS
+   ===================================================== */
+
+.project-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+    border: none;
+    box-shadow: var(--shadow-md);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.project-thumbnail {
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    overflow: hidden;
+    position: relative;
+}
+
+.project-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.project-card:hover .project-thumbnail img {
+    transform: scale(1.05);
+}
+
+/* =====================================================
+   23. STAR RATING
+   ===================================================== */
+
+.star-rating {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.star {
+    color: var(--accent-color);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.2rem;
+}
+
+.star:hover {
+    transform: scale(1.2);
+}
+
+/* =====================================================
+   24. BREADCRUMB
+   ===================================================== */
+
+.breadcrumb {
+    background-color: transparent;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.breadcrumb-item {
+    font-weight: 500;
+}
+
+.breadcrumb-item.active {
+    color: var(--primary-color);
+}
+
+/* =====================================================
+   25. SKELETON LOADING
+   ===================================================== */
+
+.skeleton {
+    background: linear-gradient(90deg, var(--border-light) 25%, rgba(200,200,200,0.5) 50%, var(--border-light) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}

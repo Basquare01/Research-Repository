@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ResearchHub</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background: linear-gradient(135deg, #1B9AAA 0%, #0F4C81 100%); min-height: 100vh; padding: 40px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <!-- Back to home link -->
+                <div class="mb-4">
+                    <a href="index.html" class="btn btn-light btn-sm">
+                        <i class="bi bi-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+                
+                <!-- Registration Card -->
+                <div class="card border-0 shadow-lg animate__animated animate__fadeInUp">
+                    <div class="card-body p-5">
+                        <!-- Header -->
+                        <div class="text-center mb-4">
+                            <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px; background: linear-gradient(135deg, #1B9AAA 0%, #0F4C81 100%); border-radius: 50%; color: white; font-size: 2rem;">
+                                <i class="bi bi-person-plus"></i>
+                            </div>
+                            <h2 class="fw-bold mb-2" style="color: #0F4C81;">Create Account</h2>
+                            <p class="text-muted">Join ResearchHub and share your research</p>
+                        </div>
+                        
+                        <!-- Alert for error/success messages -->
+                        <div id="registerAlert" class="alert d-none" role="alert"></div>
+                        
+                        <!-- Registration Form -->
+                        <form id="registerForm">
+                            <!-- Row 1: Student Name and Matric Number -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="studentName" class="form-label fw-500">Full Name</label>
+                                    <input type="text" class="form-control bg-light" id="studentName" placeholder="Your full name" required>
+                                    <small class="text-danger d-none" id="nameError"></small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="matricNumber" class="form-label fw-500">Matric Number</label>
+                                    <input type="text" class="form-control bg-light" id="matricNumber" placeholder="e.g., CSC/2020/001" required>
+                                    <small class="text-danger d-none" id="matricError"></small>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 2: Department and Programme -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="department" class="form-label fw-500">Department</label>
+                                    <select class="form-select bg-light" id="department" required>
+                                        <option value="">Select Department</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Information Technology">Information Technology</option>
+                                        <option value="Software Engineering">Software Engineering</option>
+                                        <option value="Electrical Engineering">Electrical Engineering</option>
+                                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                        <option value="Civil Engineering">Civil Engineering</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Biology">Biology</option>
+                                    </select>
+                                    <small class="text-danger d-none" id="departmentError"></small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="programme" class="form-label fw-500">Programme</label>
+                                    <select class="form-select bg-light" id="programme" required>
+                                        <option value="">Select Programme</option>
+                                        <option value="B.Sc">B.Sc</option>
+                                        <option value="B.Tech">B.Tech</option>
+                                        <option value="HND">HND</option>
+                                        <option value="M.Sc">M.Sc</option>
+                                    </select>
+                                    <small class="text-danger d-none" id="programmeError"></small>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 3: Level -->
+                            <div class="mb-3">
+                                <label for="level" class="form-label fw-500">Academic Level</label>
+                                <select class="form-select bg-light" id="level" required>
+                                    <option value="">Select Level</option>
+                                    <option value="100">100 Level</option>
+                                    <option value="200">200 Level</option>
+                                    <option value="300">300 Level</option>
+                                    <option value="400">400 Level</option>
+                                    <option value="500">500 Level</option>
+                                </select>
+                                <small class="text-danger d-none" id="levelError"></small>
+                            </div>
+                            
+                            <!-- Row 4: Email and Phone Number -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="registerEmail" class="form-label fw-500">Email Address</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text border-end-0 bg-light">
+                                            <i class="bi bi-envelope" style="color: #0F4C81;"></i>
+                                        </span>
+                                        <input type="email" class="form-control border-start-0 bg-light" id="registerEmail" placeholder="your@email.com" required>
+                                    </div>
+                                    <small class="text-danger d-none" id="emailRegError"></small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phoneNumber" class="form-label fw-500">Phone Number</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text border-end-0 bg-light">
+                                            <i class="bi bi-telephone" style="color: #0F4C81;"></i>
+                                        </span>
+                                        <input type="tel" class="form-control border-start-0 bg-light" id="phoneNumber" placeholder="+234 80X XXX XXXX" required>
+                                    </div>
+                                    <small class="text-danger d-none" id="phoneError"></small>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 5: Password -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="registerPassword" class="form-label fw-500">Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text border-end-0 bg-light">
+                                            <i class="bi bi-lock" style="color: #0F4C81;"></i>
+                                        </span>
+                                        <input type="password" class="form-control border-start-0 border-end-0 bg-light" id="registerPassword" placeholder="Create password" required>
+                                        <button class="btn bg-light border-start-0" type="button" id="toggleRegPassword">
+                                            <i class="bi bi-eye" style="color: #0F4C81;"></i>
+                                        </button>
+                                    </div>
+                                    <small class="text-muted d-block mt-1">At least 6 characters</small>
+                                    <small class="text-danger d-none" id="passwordRegError"></small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="confirmPassword" class="form-label fw-500">Confirm Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text border-end-0 bg-light">
+                                            <i class="bi bi-lock" style="color: #0F4C81;"></i>
+                                        </span>
+                                        <input type="password" class="form-control border-start-0 border-end-0 bg-light" id="confirmPassword" placeholder="Confirm password" required>
+                                        <button class="btn bg-light border-start-0" type="button" id="toggleConfirmPassword">
+                                            <i class="bi bi-eye" style="color: #0F4C81;"></i>
+                                        </button>
+                                    </div>
+                                    <small class="text-danger d-none" id="confirmError"></small>
+                                </div>
+                            </div>
+                            
+                            <!-- Terms and Conditions -->
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    I agree to the <a href="#" class="text-decoration-none" style="color: #1B9AAA;">Terms of Service</a> and <a href="#" class="text-decoration-none" style="color: #1B9AAA;">Privacy Policy</a>
+                                </label>
+                                <small class="text-danger d-none" id="termsError" class="d-block"></small>
+                            </div>
+                            
+                            <!-- Register Button -->
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-pill mb-3">
+                                <i class="bi bi-person-plus"></i> Create Account
+                            </button>
+                        </form>
+                        
+                        <!-- Divider -->
+                        <div class="position-relative mb-4">
+                            <hr>
+                            <span class="position-absolute top-50 start-50 translate-middle bg-white px-2 text-muted small" style="transform: translateX(-50%) translateY(-50%);">ALREADY MEMBER?</span>
+                        </div>
+                        
+                        <!-- Login Link -->
+                        <p class="text-center text-muted">
+                            Have an account? <a href="login.html" class="fw-bold text-decoration-none" style="color: #1B9AAA;">Sign in here</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <div class="text-center mt-4 text-white">
+                    <p class="small mb-0">&copy; 2024 ResearchHub. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

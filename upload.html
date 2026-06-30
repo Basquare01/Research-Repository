@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Project - ResearchHub</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background-color: #F8F9FA;">
+    <!-- ============================================
+         TOP NAVIGATION BAR
+         ============================================ -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <i class="bi bi-book-half" style="color: #0F4C81; font-size: 1.8rem; margin-right: 0.5rem;"></i>
+                <span style="color: #0F4C81;">Research</span>
+                <span style="color: #1B9AAA;">Hub</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="repository.html">Repository</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="upload.html">Upload</a>
+                    </li>
+                </ul>
+                
+                <div class="ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center gap-2">
+                    <button class="btn btn-link" id="darkModeToggle">
+                        <i class="bi bi-moon-stars" style="color: #0F4C81; font-size: 1.3rem;"></i>
+                    </button>
+                    <div class="dropdown">
+                        <button class="btn btn-link dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; font-weight: bold;">
+                                AI
+                            </div>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> My Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container py-5">
+        <!-- ============================================
+             PAGE HEADER
+             ============================================ -->
+        <div class="row mb-5">
+            <div class="col-lg-8">
+                <h1 class="fw-bold mb-2" style="color: #0F4C81;">Upload Your Research Project</h1>
+                <p class="lead text-muted">Share your academic research with the community. Fill in all required fields to submit your project.</p>
+            </div>
+        </div>
+        
+        <!-- ============================================
+             UPLOAD FORM
+             ============================================ -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5">
+                        <!-- Alert for messages -->
+                        <div id="uploadAlert" class="alert d-none" role="alert"></div>
+                        
+                        <!-- Upload Progress -->
+                        <div id="uploadProgress" class="progress d-none mb-4" style="height: 25px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%">
+                                <span id="progressText">0%</span>
+                            </div>
+                        </div>
+                        
+                        <form id="uploadForm">
+                            <!-- Step 1: Project Information -->
+                            <div class="upload-step" id="step1">
+                                <h5 class="fw-bold mb-4" style="color: #0F4C81;">
+                                    <span class="badge bg-primary me-2">1</span> Project Information
+                                </h5>
+                                
+                                <!-- Project Title -->
+                                <div class="mb-4">
+                                    <label for="projectTitle" class="form-label fw-500">Project Title <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-lg bg-light" id="projectTitle" placeholder="Enter your project title" required>
+                                    <small class="text-muted">Maximum 150 characters</small>
+                                    <small class="text-danger d-none" id="titleError"></small>
+                                </div>
+                                
+                                <!-- Abstract -->
+                                <div class="mb-4">
+                                    <label for="projectAbstract" class="form-label fw-500">Abstract <span class="text-danger">*</span></label>
+                                    <textarea class="form-control bg-light" id="projectAbstract" rows="5" placeholder="Provide a comprehensive abstract of your research" required></textarea>
+                                    <small class="text-muted" id="charCount">0/500 characters</small>
+                                    <small class="text-danger d-none" id="abstractError"></small>
+                                </div>
+                                
+                                <!-- Keywords -->
+                                <div class="mb-4">
+                                    <label for="keywords" class="form-label fw-500">Keywords <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control bg-light" id="keywords" placeholder="Separate with commas (e.g., AI, Machine Learning, Python)" required>
+                                    <small class="text-muted">Comma-separated keywords for better searchability</small>
+                                    <small class="text-danger d-none" id="keywordsError"></small>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2: Project Details -->
+                            <hr class="my-5">
+                            <div class="upload-step" id="step2">
+                                <h5 class="fw-bold mb-4" style="color: #0F4C81;">
+                                    <span class="badge bg-primary me-2">2</span> Project Details
+                                </h5>
+                                
+                                <div class="row g-3 mb-4">
+                                    <!-- Department -->
+                                    <div class="col-md-6">
+                                        <label for="uploadDepartment" class="form-label fw-500">Department <span class="text-danger">*</span></label>
+                                        <select class="form-select bg-light" id="uploadDepartment" required>
+                                            <option value="">Select Department</option>
+                                            <option value="Computer Science">Computer Science</option>
+                                            <option value="Information Technology">Information Technology</option>
+                                            <option value="Software Engineering">Software Engineering</option>
+                                            <option value="Electrical Engineering">Electrical Engineering</option>
+                                        </select>
+                                        <small class="text-danger d-none" id="departmentUploadError"></small>
+                                    </div>
+                                    
+                                    <!-- Supervisor -->
+                                    <div class="col-md-6">
+                                        <label for="supervisor" class="form-label fw-500">Supervisor/Advisor <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light" id="supervisor" placeholder="Supervisor name" required>
+                                        <small class="text-danger d-none" id="supervisorError"></small>
+                                    </div>
+                                </div>
+                                
+                                <div class="row g-3 mb-4">
+                                    <!-- Project Category -->
+                                    <div class="col-md-6">
+                                        <label for="projectCategory" class="form-label fw-500">Project Category <span class="text-danger">*</span></label>
+                                        <select class="form-select bg-light" id="projectCategory" required>
+                                            <option value="">Select Category</option>
+                                            <option value="Web Development">Web Development</option>
+                                            <option value="Mobile Development">Mobile Development</option>
+                                            <option value="AI/Machine Learning">AI/Machine Learning</option>
+                                            <option value="Cybersecurity">Cybersecurity</option>
+                                            <option value="Cloud Computing">Cloud Computing</option>
+                                            <option value="IoT">IoT</option>
+                                            <option value="Blockchain">Blockchain</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <small class="text-danger d-none" id="categoryError"></small>
+                                    </div>
+                                    
+                                    <!-- Academic Session -->
+                                    <div class="col-md-6">
+                                        <label for="academicSession" class="form-label fw-500">Academic Session <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light" id="academicSession" placeholder="e.g., 2023/2024" required>
+                                        <small class="text-danger d-none" id="sessionError"></small>
+                                    </div>
+                                </div>
+                                
+                                <!-- Technology Used -->
+                                <div class="mb-4">
+                                    <label for="technologies" class="form-label fw-500">Technologies/Tools Used</label>
+                                    <input type="text" class="form-control bg-light" id="technologies" placeholder="e.g., Python, Django, PostgreSQL, React">
+                                    <small class="text-muted">Comma-separated list</small>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3: Files and Media -->
+                            <hr class="my-5">
+                            <div class="upload-step" id="step3">
+                                <h5 class="fw-bold mb-4" style="color: #0F4C81;">
+                                    <span class="badge bg-primary me-2">3</span> Files and Media
+                                </h5>
+                                
+                                <!-- Thumbnail Upload -->
+                                <div class="mb-4">
+                                    <label for="thumbnailInput" class="form-label fw-500">Project Thumbnail <span class="text-danger">*</span></label>
+                                    <div class="upload-area border-2 border-dashed rounded p-4 text-center bg-light" id="thumbnailArea" style="cursor: pointer; transition: all 0.3s;">
+                                        <i class="bi bi-image" style="font-size: 2rem; color: #0F4C81;"></i>
+                                        <p class="mb-0 mt-2">Click or drag image here</p>
+                                        <small class="text-muted d-block">PNG, JPG (Max 2MB)</small>
+                                        <button type="button" class="btn btn-outline-primary btn-sm mt-3 select-file-btn">Choose File</button>
+                                    </div>
+                                    <input type="file" id="thumbnailInput" class="visually-hidden" accept="image/*" required>
+                                    <div id="thumbnailPreview" class="mt-3"></div>
+                                    <small class="text-danger d-none" id="thumbnailError"></small>
+                                </div>
+                                
+                                <!-- PDF Document Upload -->
+                                <div class="mb-4">
+                                    <label for="pdfInput" class="form-label fw-500">Research Document (PDF) <span class="text-danger">*</span></label>
+                                    <div class="upload-area border-2 border-dashed rounded p-4 text-center bg-light" id="pdfArea" style="cursor: pointer; transition: all 0.3s;">
+                                        <i class="bi bi-file-pdf" style="font-size: 2rem; color: #1B9AAA;"></i>
+                                        <p class="mb-0 mt-2">Click or drag PDF here</p>
+                                        <small class="text-muted d-block">PDF only (Max 10MB)</small>
+                                        <button type="button" class="btn btn-outline-primary btn-sm mt-3 select-file-btn">Choose File</button>
+                                    </div>
+                                    <input type="file" id="pdfInput" class="visually-hidden" accept=".pdf" required>
+                                    <div id="pdfPreview" class="mt-3"></div>
+                                    <small class="text-danger d-none" id="pdfError"></small>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <hr class="my-5">
+                            <div class="d-flex gap-3 justify-content-between align-items-center">
+                                <a href="dashboard.html" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i> Back
+                                </a>
+                                <button type="submit" class="btn btn-primary btn-lg px-5">
+                                    <i class="bi bi-cloud-upload"></i> Upload Project
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ============================================
+                 UPLOAD TIPS SIDEBAR
+                 ============================================ -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm sticky-lg-top" style="top: 100px;">
+                    <div class="card-header bg-light border-bottom p-4">
+                        <h6 class="fw-bold mb-0" style="color: #0F4C81;">
+                            <i class="bi bi-lightbulb"></i> Upload Tips
+                        </h6>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-2" style="color: #1B9AAA;">Title Tips</h6>
+                            <p class="small text-muted">Make your title descriptive and concise. Include key research focus and outcomes.</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-2" style="color: #1B9AAA;">Abstract Tips</h6>
+                            <p class="small text-muted">Write a compelling abstract (200-500 chars) that summarizes your entire research in clear language.</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-2" style="color: #1B9AAA;">Keywords Tips</h6>
+                            <p class="small text-muted">Use 5-10 relevant keywords to improve discoverability. Think about how others would search for your research.</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-2" style="color: #1B9AAA;">File Requirements</h6>
+                            <ul class="small text-muted mb-0">
+                                <li>Thumbnail: PNG/JPG, 2MB max</li>
+                                <li>PDF: 10MB max</li>
+                                <li>Ensure PDF is text-searchable</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="alert alert-info small" role="alert">
+                            <i class="bi bi-info-circle"></i> Your project will be pending approval from admins before appearing in the repository.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="bg-light border-top mt-5 py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted small mb-0">&copy; 2024 ResearchHub. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted small mb-0">
+                        <a href="#" class="text-muted text-decoration-none me-3">Privacy Policy</a>
+                        <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>

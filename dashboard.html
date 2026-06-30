@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ResearchHub</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ============================================
+         TOP NAVIGATION BAR
+         ============================================ -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <i class="bi bi-book-half" style="color: #0F4C81; font-size: 1.8rem; margin-right: 0.5rem;"></i>
+                <span style="color: #0F4C81;">Research</span>
+                <span style="color: #1B9AAA;">Hub</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="repository.html">Repository</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="upload.html">Upload</a>
+                    </li>
+                </ul>
+                
+                <div class="ms-lg-3 mt-3 mt-lg-0 d-flex align-items-center gap-2">
+                    <button class="btn btn-link" id="notificationBell" data-bs-toggle="dropdown">
+                        <i class="bi bi-bell" style="color: #0F4C81; font-size: 1.3rem;"></i>
+                        <span class="badge bg-danger position-absolute" style="top: 10px; right: 10px;">3</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="notificationBell">
+                        <li><a class="dropdown-item" href="#">Your project was approved!</a></li>
+                        <li><a class="dropdown-item" href="#">New comments on your project</a></li>
+                        <li><a class="dropdown-item" href="#">10 new projects in your department</a></li>
+                    </ul>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-link dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; font-weight: bold;" id="userAvatar">
+                                AI
+                            </div>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> My Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn btn-link" id="darkModeToggle">
+                        <i class="bi bi-moon-stars" style="color: #0F4C81; font-size: 1.3rem;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid px-4 py-4">
+        <!-- ============================================
+             WELCOME SECTION
+             ============================================ -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    <div>
+                        <h1 class="fw-bold mb-1" style="color: #0F4C81;" id="welcomeUsername">Welcome, User</h1>
+                        <p class="text-muted" id="currentDate"></p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="upload.html" class="btn btn-primary rounded-pill">
+                            <i class="bi bi-cloud-upload"></i> Upload Project
+                        </a>
+                        <a href="repository.html" class="btn btn-outline-primary rounded-pill">
+                            <i class="bi bi-search"></i> Browse Repository
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ============================================
+             STATISTICS CARDS
+             ============================================ -->
+        <div class="row g-3 mb-4">
+            <!-- Card 1: Total Uploads -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm stat-card h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2 small">Total Uploaded</p>
+                                <h3 class="fw-bold" style="color: #0F4C81;" id="totalUploads">0</h3>
+                            </div>
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: rgba(15, 76, 129, 0.1); color: #0F4C81; font-size: 1.8rem;">
+                                <i class="bi bi-cloud-upload"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2: Total Downloads -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm stat-card h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2 small">Total Downloads</p>
+                                <h3 class="fw-bold" style="color: #1B9AAA;" id="totalDownloads">0</h3>
+                            </div>
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: rgba(27, 154, 170, 0.1); color: #1B9AAA; font-size: 1.8rem;">
+                                <i class="bi bi-download"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3: Total Views -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm stat-card h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2 small">Total Views</p>
+                                <h3 class="fw-bold" style="color: #FFC857;" id="totalViews">0</h3>
+                            </div>
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: rgba(255, 200, 87, 0.1); color: #FFC857; font-size: 1.8rem;">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 4: Bookmarked Projects -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm stat-card h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2 small">Bookmarked</p>
+                                <h3 class="fw-bold" style="color: #0F4C81;" id="bookmarkedCount">0</h3>
+                            </div>
+                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: rgba(15, 76, 129, 0.1); color: #0F4C81; font-size: 1.8rem;">
+                                <i class="bi bi-bookmark"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ============================================
+             MAIN CONTENT GRID
+             ============================================ -->
+        <div class="row g-4">
+            <!-- Left Column: Chart and Recent Activity -->
+            <div class="col-lg-8">
+                <!-- Activity Chart -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-bottom p-4">
+                        <h5 class="fw-bold mb-0" style="color: #0F4C81;">Upload Statistics</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="uploadChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Uploads -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom p-4 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0" style="color: #0F4C81;">Your Recent Uploads</h5>
+                        <a href="repository.html" class="text-decoration-none small" style="color: #1B9AAA;">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="recentUploadsList" class="list-group list-group-flush">
+                            <div class="list-group-item p-4">
+                                <p class="text-muted text-center mb-0">No uploads yet. <a href="upload.html">Upload your first project</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Quick Links and Favorites -->
+            <div class="col-lg-4">
+                <!-- Quick Actions -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-bottom p-4">
+                        <h5 class="fw-bold mb-0" style="color: #0F4C81;">Quick Actions</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex flex-column gap-2">
+                            <a href="upload.html" class="btn btn-outline-primary rounded-pill d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-cloud-upload"></i> Upload Project
+                            </a>
+                            <a href="profile.html" class="btn btn-outline-primary rounded-pill d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-person"></i> Edit Profile
+                            </a>
+                            <a href="repository.html" class="btn btn-outline-primary rounded-pill d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-search"></i> Browse Repository
+                            </a>
+                            <a href="#" class="btn btn-outline-primary rounded-pill d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-download"></i> My Downloads
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bookmarked Projects -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom p-4">
+                        <h5 class="fw-bold mb-0" style="color: #0F4C81;">Bookmarked Projects</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="bookmarkedList" class="list-group list-group-flush">
+                            <div class="list-group-item p-4">
+                                <p class="text-muted text-center mb-0">No bookmarked projects yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="bg-light border-top mt-5 py-4">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted small mb-0">&copy; 2024 ResearchHub. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted small mb-0">
+                        <a href="#" class="text-muted text-decoration-none me-3">Privacy Policy</a>
+                        <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+        /**
+         * Initialize dashboard
+         * Loads user data, statistics, and populates dashboard content
+         */
+        function initializeDashboard() {
+            // Check if user is logged in
+            const user = getUserData();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Update welcome message
+            const firstNameCapitalized = user.name.split(' ')[0];
+            document.getElementById('welcomeUsername').textContent = `Welcome, ${firstNameCapitalized}!`;
+            document.getElementById('userAvatar').textContent = getInitials(user.name);
+            
+            // Update current date
+            updateCurrentDate();
+            
+            // Load statistics
+            loadDashboardStatistics();
+            
+            // Load recent uploads
+            loadRecentUploads();
+            
+            // Load bookmarked projects
+            loadBookmarkedProjects();
+            
+            // Initialize charts
+            initializeCharts();
+        }
+        
+        /**
+         * Update the current date display
+         */
+        function updateCurrentDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date();
+            document.getElementById('currentDate').textContent = today.toLocaleDateString('en-US', options);
+        }
+        
+        /**
+         * Get user initials from name
+         */
+        function getInitials(name) {
+            return name.split(' ').map(word => word[0]).join('').toUpperCase();
+        }
+        
+        /**
+         * Load dashboard statistics
+         */
+        function loadDashboardStatistics() {
+            const user = getUserData();
+            const userProjects = getAllProjects().filter(p => p.authorEmail === user.email);
+            const bookmarks = getBookmarkedProjects();
+            const downloads = getDownloadedProjects();
+            
+            // Calculate total views
+            const totalViews = userProjects.reduce((sum, p) => sum + (p.views || 0), 0);
+            
+            document.getElementById('totalUploads').textContent = userProjects.length;
+            document.getElementById('totalDownloads').textContent = downloads.length;
+            document.getElementById('totalViews').textContent = totalViews;
+            document.getElementById('bookmarkedCount').textContent = bookmarks.length;
+        }
+        
+        /**
+         * Load recent uploads from local storage
+         */
+        function loadRecentUploads() {
+            const user = getUserData();
+            const userProjects = getAllProjects().filter(p => p.authorEmail === user.email);
+            const recentProjects = userProjects.sort((a, b) => new Date(b.uploadDate) - new Date(a.uploadDate)).slice(0, 5);
+            
+            const listContainer = document.getElementById('recentUploadsList');
+            
+            if (recentProjects.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="list-group-item p-4">
+                        <p class="text-muted text-center mb-0">No uploads yet. <a href="upload.html">Upload your first project</a></p>
+                    </div>
+                `;
+                return;
+            }
+            
+            listContainer.innerHTML = recentProjects.map(project => `
+                <div class="list-group-item p-4 border-bottom">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold mb-0">${project.title}</h6>
+                        <span class="badge ${project.status === 'approved' ? 'bg-success' : 'bg-warning'} text-dark">${project.status}</span>
+                    </div>
+                    <p class="text-muted small mb-2">${project.abstract.substring(0, 100)}...</p>
+                    <div class="d-flex gap-3 small text-muted">
+                        <span><i class="bi bi-eye"></i> ${project.views || 0} views</span>
+                        <span><i class="bi bi-download"></i> ${project.downloads || 0} downloads</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        /**
+         * Load bookmarked projects
+         */
+        function loadBookmarkedProjects() {
+            const bookmarks = getBookmarkedProjects();
+            const listContainer = document.getElementById('bookmarkedList');
+            
+            if (bookmarks.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="list-group-item p-4">
+                        <p class="text-muted text-center mb-0">No bookmarked projects yet</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            listContainer.innerHTML = bookmarks.slice(0, 3).map(bookmark => `
+                <a href="repository.html" class="list-group-item list-group-item-action p-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h6 class="fw-bold mb-1">${bookmark.title}</h6>
+                        <i class="bi bi-bookmark-fill" style="color: #FFC857;"></i>
+                    </div>
+                    <p class="text-muted small mb-0">${bookmark.author}</p>
+                </a>
+            `).join('');
+        }
+        
+        /**
+         * Initialize charts
+         */
+        function initializeCharts() {
+            const ctx = document.getElementById('uploadChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'],
+                    datasets: [{
+                        label: 'Projects Uploaded',
+                        data: [2, 5, 3, 8, 4],
+                        borderColor: '#0F4C81',
+                        backgroundColor: 'rgba(15, 76, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#0F4C81',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        /**
+         * Logout function
+         */
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                clearUserSession();
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+</body>
+</html>
